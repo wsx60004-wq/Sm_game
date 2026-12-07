@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>쇼메이커 월즈 우승 로드 🔍🐈‍⬛</title>
+
+  <!-- Pretendard & Jua Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#FFFBEB',
+            ink: '#1E293B',
+            dkMint: '#10B981',
+            dkMintSoft: '#ECFDF5',
+            lavender: '#A855F7',
+            goldAccent: '#F59E0B',
+          },
+          fontFamily: {
+            jua: ['"Jua"', 'sans-serif'],
+            sans: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            hard: '0 4px 0 #1E293B',
+            hardSm: '0 2px 0 #1E293B',
+            hardLg: '0 6px 0 #1E293B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFBEB;
+      background-image:
+        radial-gradient(rgba(16, 185, 129, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(168, 85, 247, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #1E293B;
+      font-family: 'Pretendard', sans-serif;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    .title-font {
+      font-family: 'Jua', sans-serif;
+    }
+
+    .hard-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      touch-action: manipulation;
+    }
+    .hard-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1E293B !important;
+    }
+    .hard-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .spot-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 540 / 360;
+      touch-action: manipulation;
+      cursor: crosshair;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeAnim 0.28s ease-in-out;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatGentle 2.3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-2.5 px-2.5 sm:py-4 sm:px-4">
+
+  <!-- ================= 전체 게임 래퍼 ================= -->
+  <div class="w-full max-w-6xl space-y-2.5">
+
+    <!-- ================= 상단 헤더 & 4단계 트로피 로드바 ================= -->
+    <header class="bg-white border-2 border-ink rounded-3xl shadow-hard p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-ink text-white flex items-center justify-center text-xl shrink-0 border-2 border-ink">
+            🐈‍⬛
+          </div>
+          <div class="min-w-0">
+            <h1 class="title-font text-base sm:text-xl text-ink leading-tight truncate">
+              쇼메이커 월즈 우승 로드 🔍🐈‍⬛
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 truncate">
+              ILLUSTRATION HARD EDITION · 4단계 26개 고난도 숨은 디테일 돌파!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-sound"
+            type="button"
+            onclick="toggleSound()"
+            class="hard-btn px-2.5 py-1.5 rounded-xl border-2 border-ink bg-dkMintSoft text-xs font-extrabold text-ink shadow-hardSm"
+          >
+            🔊 효과음 ON
+          </button>
+          <button
+            id="btn-home-top"
+            type="button"
+            onclick="goHome()"
+            class="hidden hard-btn px-2.5 py-1.5 rounded-xl border-2 border-ink bg-amber-100 text-xs font-extrabold text-ink shadow-hardSm"
+          >
+            🏠 홈으로
+          </button>
+        </div>
+      </div>
+
+      <!-- 4단계 챔피언십 로드 진행 바 -->
+      <div class="grid grid-cols-4 gap-1.5 pt-1 border-t-2 border-dashed border-slate-200">
+        <div id="badge-stage-1" class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 text-[11px] sm:text-xs font-bold transition-all">
+          <span>🏆</span>
+          <span>1. LCK (5개)</span>
+        </div>
+        <div id="badge-stage-2" class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 text-[11px] sm:text-xs font-bold transition-all">
+          <span>🏅</span>
+          <span>2. MSI (6개)</span>
+        </div>
+        <div id="badge-stage-3" class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 text-[11px] sm:text-xs font-bold transition-all">
+          <span>🔮</span>
+          <span>3. 4강 (7개)</span>
+        </div>
+        <div id="badge-stage-4" class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 text-[11px] sm:text-xs font-bold transition-all">
+          <span>👑</span>
+          <span>4. 결승 (8개)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 화면 1: 시작 로비 ================= -->
+    <section id="view-home" class="bg-white border-2 border-ink rounded-3xl shadow-hard p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-br from-dkMintSoft via-amber-50 to-purple-50 border-2 border-ink rounded-2xl p-4">
+        <canvas id="mascot-preview" width="260" height="260" class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-white border-2 border-ink shrink-0 shadow-hardSm"></canvas>
+        <div class="text-center sm:text-left space-y-1.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-200 border border-ink text-[11px] font-extrabold text-ink">
+            Dplus KIA Mid · ShowMaker Storybook Edition
+          </span>
+          <h2 class="title-font text-xl sm:text-2xl text-ink">
+            "컵라면 김, 수염 한 가닥, 안경 빛반사까지 다 찾아보라냥!"
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+            두 일러스트(원본 / 변형) 중 어느 쪽이든 틀린 곳을 터치하세요! 매 판마다 11~12개의 정교한 함정 후보 중 무작위로 출제되며, <strong>오답 클릭 시 5초가 차감</strong>됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 메인 모드: 4단계 연속 월즈 우승 로드 -->
+      <button
+        type="button"
+        onclick="startRoadMode()"
+        class="animate-float hard-btn w-full py-4 px-5 rounded-2xl border-2 border-ink bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 shadow-hard text-center"
+      >
+        <div class="title-font text-xl sm:text-2xl text-ink">
+          🏆 월즈 우승 로드 도전 (4단계 연속 하드모드)
+        </div>
+        <div class="text-xs font-bold text-slate-700 mt-0.5">
+          전체 4단계 공용 힌트 2회 · 누적 잔여 시간 보너스 · 월즈 챔피언 랭크 측정!
+        </div>
+      </button>
+
+      <!-- 스테이지 개별 연습 / 선택 모드 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-700">🎯 스테이지 개별 선택 (매번 다른 랜덤 문제 출제)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button type="button" onclick="startSingleStage(1)" class="hard-btn p-3 rounded-2xl border-2 border-ink bg-emerald-50 hover:bg-emerald-100 shadow-hardSm text-left flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <div class="title-font text-base text-ink">🏆 Stage 1 · LCK 결승</div>
+              <div class="text-[11px] font-semibold text-slate-600">결승 부스 데스크 · 45초 / 5개</div>
+            </div>
+            <span id="best-time-1" class="px-2 py-0.5 rounded-lg bg-white border border-ink/30 text-[11px] font-extrabold text-emerald-700">미클리어</span>
+          </button>
+
+          <button type="button" onclick="startSingleStage(2)" class="hard-btn p-3 rounded-2xl border-2 border-ink bg-sky-50 hover:bg-sky-100 shadow-hardSm text-left flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <div class="title-font text-base text-ink">🏅 Stage 2 · MSI 무대</div>
+              <div class="text-[11px] font-semibold text-slate-600">트로피 & 포로 · 45초 / 6개</div>
+            </div>
+            <span id="best-time-2" class="px-2 py-0.5 rounded-lg bg-white border border-ink/30 text-[11px] font-extrabold text-sky-700">미클리어</span>
+          </button>
+
+          <button type="button" onclick="startSingleStage(3)" class="hard-btn p-3 rounded-2xl border-2 border-ink bg-purple-50 hover:bg-purple-100 shadow-hardSm text-left flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <div class="title-font text-base text-ink">🔮 Stage 3 · 월즈 4강</div>
+              <div class="text-[11px] font-semibold text-slate-600">미드 석조 다리 · 50초 / 7개</div>
+            </div>
+            <span id="best-time-3" class="px-2 py-0.5 rounded-lg bg-white border border-ink/30 text-[11px] font-extrabold text-purple-700">미클리어</span>
+          </button>
+
+          <button type="button" onclick="startSingleStage(4)" class="hard-btn p-3 rounded-2xl border-2 border-ink bg-amber-50 hover:bg-amber-100 shadow-hardSm text-left flex sm:flex-col items-center sm:items-start justify-between gap-2">
+            <div>
+              <div class="title-font text-base text-ink">👑 Stage 4 · 월즈 결승</div>
+              <div class="text-[11px] font-semibold text-slate-600">소환사의 컵 · 55초 / 8개</div>
+            </div>
+            <span id="best-time-4" class="px-2 py-0.5 rounded-lg bg-white border border-ink/30 text-[11px] font-extrabold text-amber-700">미클리어</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 화면 2: 인게임 플레이 뷰 ================= -->
+    <section id="view-game" class="hidden space-y-2.5">
+
+      <!-- 상단 인게임 상태바 -->
+      <div class="bg-white border-2 border-ink rounded-2xl shadow-hardSm p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="hud-stage-tag" class="title-font px-2.5 py-1 rounded-xl border-2 border-ink bg-emerald-200 text-xs sm:text-sm text-ink">
+            STAGE 1
+          </span>
+          <div id="hud-found-dots" class="flex items-center gap-1"></div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-ink bg-amber-50">
+            <span class="text-sm">⏱️</span>
+            <span id="hud-timer" class="title-font text-base sm:text-lg text-ink w-12 text-right">45.0s</span>
+          </div>
+
+          <button
+            id="btn-hint"
+            type="button"
+            onclick="useHint()"
+            class="hard-btn px-3 py-1.5 rounded-xl border-2 border-ink bg-purple-200 hover:bg-purple-300 shadow-hardSm text-xs sm:text-sm font-extrabold text-ink flex items-center gap-1"
+          >
+            <span>💡</span>
+            <span id="hud-hint-label">힌트 (2/2)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 듀얼 고해상도 일러스트 캔버스 (540x360 비율) -->
+      <div id="dual-board-wrap" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <div class="relative bg-white border-2 border-ink rounded-3xl shadow-hard overflow-hidden">
+          <div class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-ink/85 text-white text-[11px] font-extrabold tracking-wide pointer-events-none">
+            ORIGINAL · 원본 일러스트
+          </div>
+          <canvas id="canvas-orig" class="spot-canvas"></canvas>
+        </div>
+
+        <div class="relative bg-white border-2 border-ink rounded-3xl shadow-hard overflow-hidden">
+          <div class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-dkMint text-ink border border-ink text-[11px] font-extrabold tracking-wide pointer-events-none">
+            MODIFIED · 틀린 곳 터치!
+          </div>
+          <canvas id="canvas-diff" class="spot-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 하단 안내 문구 -->
+      <div class="bg-white border-2 border-ink rounded-2xl px-3 py-2 text-center text-xs font-bold text-slate-600 shadow-hardSm">
+        🔍 원본 또는 변형 일러스트 어느 쪽이든 틀린 부분을 터치하세요! (실수 시 <span class="text-rose-600">-5초</span> 페널티)
+      </div>
+    </section>
+
+    <!-- ================= 모달 1: 스테이지 클리어 / 타임오버 결과 ================= -->
+    <div id="modal-stage" class="hidden fixed inset-0 z-40 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="bg-creamBg border-2 border-ink rounded-3xl shadow-hardLg w-full max-w-sm p-5 text-center space-y-3">
+        <span id="ms-badge" class="inline-block px-3 py-0.5 rounded-full border-2 border-ink bg-emerald-200 text-xs font-extrabold">
+          🏆 STAGE CLEAR!
+        </span>
+        <div id="ms-icon" class="text-5xl">🏆</div>
+        <h3 id="ms-title" class="title-font text-2xl text-ink">LCK 결승 돌파!</h3>
+        <p id="ms-desc" class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
+          매서운 관찰력으로 모든 차이를 찾아냈어요!
+        </p>
+        <div id="ms-stats" class="flex flex-wrap justify-center gap-2 text-xs font-extrabold"></div>
+        <div id="ms-buttons" class="pt-1 flex gap-2"></div>
+      </div>
+    </div>
+
+    <!-- ================= 모달 2: 월즈 우승 최종 그랜드슬램 결과 카드 ================= -->
+    <div id="modal-champion" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+      <div class="bg-creamBg border-2 border-ink rounded-3xl shadow-hardLg w-full max-w-md p-5 text-center space-y-3.5">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-0.5 rounded-full border-2 border-ink bg-amber-300 text-xs font-extrabold">
+            👑 WORLD CHAMPION · MID GAP 👑
+          </span>
+          <h2 class="title-font text-2xl sm:text-3xl text-ink">
+            쇼메이커 월즈 우승 달성!! 🏆
+          </h2>
+        </div>
+
+        <div class="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-hardSm space-y-2.5">
+          <div class="flex items-center justify-center gap-3">
+            <span class="text-4xl">🐈‍⬛</span>
+            <div class="text-left">
+              <div class="text-[11px] font-bold text-slate-500">관찰력 등급</div>
+              <div id="champ-rank" class="title-font text-xl text-emerald-600">S+ · 절대 시야 챌린저</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-xs">
+            <div class="bg-emerald-50 rounded-xl p-2 border border-ink/20">
+              <div class="text-[10px] font-bold text-slate-500">누적 잔여시간</div>
+              <div id="champ-time" class="title-font text-base text-ink">0.0초</div>
+            </div>
+            <div class="bg-rose-50 rounded-xl p-2 border border-ink/20">
+              <div class="text-[10px] font-bold text-slate-500">오답 실수</div>
+              <div id="champ-miss" class="title-font text-base text-rose-600">0회</div>
+            </div>
+            <div class="bg-purple-50 rounded-xl p-2 border border-ink/20">
+              <div class="text-[10px] font-bold text-slate-500">사용 힌트</div>
+              <div id="champ-hints" class="title-font text-base text-purple-700">0/2회</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold text-slate-600">
+          "중요한 건 꺾이지 않는 매의 눈! 26개의 디테일을 모두 간파했다냥! ✨"
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="copyShareResult()"
+            class="hard-btn py-2.5 px-3 rounded-2xl border-2 border-ink bg-emerald-300 hover:bg-emerald-400 shadow-hardSm text-xs sm:text-sm font-extrabold text-ink"
+          >
+            📋 우승 기록 복사하기
+          </button>
+          <button
+            type="button"
+            onclick="goHome()"
+            class="hard-btn py-2.5 px-3 rounded-2xl border-2 border-ink bg-white hover:bg-slate-50 shadow-hardSm text-xs sm:text-sm font-extrabold text-ink"
+          >
+            🏠 홈으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-ink text-white text-xs font-bold border-2 border-emerald-300 shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <!-- ================= 고밀도 일러스트 & 틀린그림찾기 엔진 ================= -->
+  <script>
+    // =========================================================
+    // 1. 540x360 고해상도 논리 캔버스 & 상태
+    // =========================================================
+    const LOGICAL_W = 540;
+    const LOGICAL_H = 360;
+    const STORAGE_KEY = 'showmaker_spot_diff_illus_v2';
+
+    let saveData = {
+      soundOn: true,
+      cleared: { 1: false, 2: false, 3: false, 4: false },
+      bestRemaining: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    };
+
+    const STAGE_META = {
+      1: { name: 'LCK 결승 부스', short: 'LCK 결승', time: 45, count: 5, icon: '🏆' },
+      2: { name: 'MSI 국제전 무대', short: 'MSI 무대', time: 45, count: 6, icon: '🏅' },
+      3: { name: '월즈 4강 미드 혈투', short: '월즈 4강', time: 50, count: 7, icon: '🔮' },
+      4: { name: '월즈 결승 & 소환사의 컵', short: '월즈 결승', time: 55, count: 8, icon: '👑' },
+    };
+
+    let game = {
+      active: false,
+      isRoad: false,
+      stage: 1,
+      timeLeft: 45,
+      hintsLeft: 2,
+      hintsUsedTotal: 0,
+      mistakesTotal: 0,
+      mistakesStage: 0,
+      accumulatedTime: 0,
+      diffs: [],
+      activeDiffSet: new Set(),
+      wrongMarks: [],
+      hintPulse: null,
+      revealAll: false,
+      ambientTime: 0,
+      lastTick: 0,
+    };
+
+    const origCanvas = document.getElementById('canvas-orig');
+    const diffCanvas = document.getElementById('canvas-diff');
+    const origCtx = origCanvas.getContext('2d');
+    const diffCtx = diffCanvas.getContext('2d');
+
+    // =========================================================
+    // 2. Web Audio API 효과음
+    // =========================================================
+    let audioCtx = null;
+
+    function unlockAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, dur = 0.1, type = 'sine', delay = 0, vol = 0.1, endFreq = null) {
+      if (!saveData.soundOn) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch {
+        // 무시
+      }
+    }
+
+    function sfx(kind, idx = 0) {
+      if (!saveData.soundOn) return;
+      switch (kind) {
+        case 'meow':
+          playTone(620, 0.1, 'triangle', 0, 0.09, 880);
+          playTone(880, 0.12, 'sine', 0.08, 0.08, 700);
+          break;
+        case 'found': {
+          const base = 580 + idx * 55;
+          playTone(base, 0.09, 'sine', 0, 0.12);
+          playTone(base * 1.25, 0.14, 'triangle', 0.06, 0.12);
+          break;
+        }
+        case 'wrong':
+          playTone(190, 0.14, 'sawtooth', 0, 0.12, 130);
+          playTone(150, 0.16, 'sawtooth', 0.08, 0.12, 105);
+          break;
+        case 'hint':
+          playTone(880, 0.1, 'sine', 0, 0.1);
+          playTone(1175, 0.18, 'sine', 0.08, 0.1);
+          break;
+        case 'clear':
+          playTone(523.25, 0.12, 'triangle', 0, 0.12);
+          playTone(659.25, 0.12, 'triangle', 0.1, 0.12);
+          playTone(783.99, 0.12, 'triangle', 0.2, 0.12);
+          playTone(1046.5, 0.35, 'triangle', 0.3, 0.14);
+          break;
+      }
+    }
+
+    // =========================================================
+    // 3. 저장 / UI 유틸리티
+    // =========================================================
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          saveData = {
+            ...saveData,
+            ...p,
+            cleared: { ...saveData.cleared, ...(p.cleared || {}) },
+            bestRemaining: { ...saveData.bestRemaining, ...(p.bestRemaining || {}) },
+          };
+        }
+      } catch {
+        // 무시
+      }
+    }
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch {
+        // 무시
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function toggleSound() {
+      saveData.soundOn = !saveData.soundOn;
+      if (saveData.soundOn) sfx('meow');
+      persistSave();
+      updateHomeUI();
+    }
+
+    function updateHomeUI() {
+      document.getElementById('btn-sound').textContent = saveData.soundOn ? '🔊 효과음 ON' : '🔇 음소거';
+      for (let s = 1; s <= 4; s += 1) {
+        const badge = document.getElementById(`badge-stage-${s}`);
+        const bestEl = document.getElementById(`best-time-${s}`);
+        if (saveData.cleared[s]) {
+          badge.className = 'flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-ink bg-emerald-200 text-ink text-[11px] sm:text-xs font-extrabold shadow-hardSm transition-all';
+          bestEl.textContent = `잔여 ${saveData.bestRemaining[s].toFixed(1)}s`;
+        } else {
+          badge.className = 'flex items-center justify-center gap-1 py-1 px-1.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 text-[11px] sm:text-xs font-bold transition-all';
+          bestEl.textContent = '미클리어';
+        }
+      }
+    }
+
+    function goHome() {
+      game.active = false;
+      document.getElementById('modal-stage').classList.add('hidden');
+      document.getElementById('modal-champion').classList.add('hidden');
+      document.getElementById('view-game').classList.add('hidden');
+      document.getElementById('btn-home-top').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      updateHomeUI();
+      drawHomeMascotPreview();
+    }
+
+    // =========================================================
+    // 4. 동화책 일러스트 디테일 헬퍼 (다층 그라데이션 · 림 라이팅 · 질감)
+    // =========================================================
+    function drawStarShape(c, x, y, r, color, rot = 0, stroke = '#1E293B') {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.fillStyle = color;
+      c.strokeStyle = stroke;
+      c.lineWidth = 1.6;
+      c.beginPath();
+      for (let i = 0; i < 5; i += 1) {
+        const a1 = (i * 72 - 90) * (Math.PI / 180);
+        const a2 = (i * 72 - 54) * (Math.PI / 180);
+        if (i === 0) c.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        else c.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        c.lineTo(Math.cos(a2) * (r * 0.45), Math.sin(a2) * (r * 0.45));
+      }
+      c.closePath();
+      c.fill();
+      if (stroke) c.stroke();
+      c.restore();
+    }
+
+    function drawPinkPawPads(c, cx, cy, scale = 1) {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+      c.fillStyle = '#FDA4AF';
+      c.beginPath();
+      c.ellipse(0, 1.5, 3.2, 2.3, 0, 0, Math.PI * 2);
+      c.fill();
+      c.beginPath();
+      c.arc(-3.1, -1.6, 1.3, 0, Math.PI * 2);
+      c.arc(0, -2.5, 1.3, 0, Math.PI * 2);
+      c.arc(3.1, -1.6, 1.3, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    function drawRichShowMakerCat(c, x, y, scale, opts = {}) {
+      const {
+        has = () => false,
+        crown = false,
+        elderAura = false,
+        armPose = 'normal', // 'normal' | 'hold' | 'raise'
+      } = opts;
+
+      c.save();
+      c.translate(x, y);
+      c.scale(scale, scale);
+
+      // 접지 그림자
+      c.fillStyle = 'rgba(15, 23, 42, 0.2)';
+      c.beginPath();
+      c.ellipse(0, 41, 34, 8, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // 장로 드래곤 불꽃 오라 (Stage 4)
+      if (elderAura) {
+        const isPurple = has('s4_aura_color');
+        const aura = c.createRadialGradient(0, -6, 14, 0, -6, 76);
+        aura.addColorStop(0, isPurple ? 'rgba(168, 85, 247, 0.46)' : 'rgba(16, 185, 129, 0.46)');
+        aura.addColorStop(0.55, isPurple ? 'rgba(232, 121, 249, 0.24)' : 'rgba(56, 189, 248, 0.24)');
+        aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        c.fillStyle = aura;
+        c.beginPath();
+        c.arc(0, -6, 76, 0, Math.PI * 2);
+        c.fill();
+
+        // 불꽃 위스프 입자
+        for (let f = 0; f < 6; f += 1) {
+          const fa = (f * Math.PI) / 3 + 0.3;
+          c.fillStyle = isPurple ? '#E879F9' : '#5EEAD4';
+          c.beginPath();
+          c.arc(Math.cos(fa) * 54, -8 + Math.sin(fa) * 44, 3.2, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      // 털 그라데이션 (입체감 + 림 라이팅)
+      const bodyGrad = c.createRadialGradient(-8, -4, 4, 0, 8, 34);
+      bodyGrad.addColorStop(0, '#434158');
+      bodyGrad.addColorStop(0.65, '#252433');
+      bodyGrad.addColorStop(1, '#181722');
+
+      const headGrad = c.createRadialGradient(-12, -34, 5, 0, -24, 38);
+      headGrad.addColorStop(0, '#4B4963');
+      headGrad.addColorStop(0.55, '#262535');
+      headGrad.addColorStop(0.92, '#1A1925');
+      headGrad.addColorStop(1, '#3B3952'); // 림 라이팅
+
+      c.lineJoin = 'round';
+      c.lineCap = 'round';
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 2.6;
+
+      // 1. 꼬리 (차이점: tail_angle / tail_tip)
+      c.save();
+      c.translate(22, 18);
+      if (has('tail_angle')) c.rotate(-0.36);
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.bezierCurveTo(24, -18, 40, -6, 33, 9);
+      c.bezierCurveTo(28, 17, 17, 11, 21, 2);
+      c.bezierCurveTo(23, -3, 12, -5, 0, 6);
+      c.closePath();
+      c.fillStyle = bodyGrad;
+      c.fill();
+      c.stroke();
+
+      if (has('tail_tip')) {
+        c.fillStyle = '#FFFDF9';
+        c.beginPath();
+        c.arc(30, 5, 5, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+
+      // 2. 두 발
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.ellipse(-13, 34, 10, 6.8, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.ellipse(13, 34, 10, 6.8, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // 3. 통통한 몸통 & 뽀송한 가슴털
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.ellipse(0, 8, 25, 25, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#FFFDF9';
+      c.beginPath();
+      c.ellipse(0, 10, 13.5, 14.5, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // 4. 쫑긋 고양이 귀 + 연핑크 귓속 (차이점: ear_inner_missing)
+      c.fillStyle = headGrad;
+      c.beginPath();
+      c.moveTo(-29, -32);
+      c.quadraticCurveTo(-30, -52, -21, -58);
+      c.quadraticCurveTo(-11, -50, -6, -42);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#FDA4AF';
+      c.beginPath();
+      c.moveTo(-24, -36);
+      c.quadraticCurveTo(-24, -47, -20, -51);
+      c.quadraticCurveTo(-14, -46, -11, -41);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = headGrad;
+      c.beginPath();
+      c.moveTo(29, -32);
+      c.quadraticCurveTo(30, -52, 21, -58);
+      c.quadraticCurveTo(11, -50, 6, -42);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      if (!has('ear_inner_missing')) {
+        c.fillStyle = '#FDA4AF';
+        c.beginPath();
+        c.moveTo(24, -36);
+        c.quadraticCurveTo(24, -47, 20, -51);
+        c.quadraticCurveTo(14, -46, 11, -41);
+        c.closePath();
+        c.fill();
+      }
+
+      // 5. 복슬복슬 볼털이 있는 얼굴
+      c.fillStyle = headGrad;
+      c.beginPath();
+      c.moveTo(-31, -24);
+      c.bezierCurveTo(-31, -42, -18, -50, 0, -50);
+      c.bezierCurveTo(18, -50, 31, -42, 31, -24);
+      c.lineTo(35, -20);
+      c.lineTo(31, -16);
+      c.lineTo(34, -12);
+      c.bezierCurveTo(29, -1, 16, 2, 0, 2);
+      c.bezierCurveTo(-16, 2, -29, -1, -34, -12);
+      c.lineTo(-31, -16);
+      c.lineTo(-35, -20);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // 정수리 솜털 2가닥
+      c.beginPath();
+      c.moveTo(-3, -50);
+      c.quadraticCurveTo(-6, -57, -1, -55);
+      c.moveTo(2, -50);
+      c.quadraticCurveTo(6, -57, 9, -53);
+      c.stroke();
+
+      // 6. 쿠션 게이밍 헤드셋 & 붐 마이크 (차이점: headset_color / mic_short)
+      const hsColor = has('headset_color') ? '#C084FC' : '#10B981';
+      c.beginPath();
+      c.arc(0, -26, 34.5, Math.PI * 1.12, Math.PI * 1.88);
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 5.2;
+      c.stroke();
+      c.strokeStyle = hsColor;
+      c.lineWidth = 2.4;
+      c.stroke();
+
+      // 이어컵
+      c.fillStyle = '#334155';
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.roundRect(-38, -33, 8.5, 16, 4);
+      c.roundRect(29.5, -33, 8.5, 16, 4);
+      c.fill();
+      c.stroke();
+
+      // 이어컵 LED 바
+      c.fillStyle = hsColor;
+      c.fillRect(-35.5, -30, 3.5, 10);
+      c.fillRect(32, -30, 3.5, 10);
+
+      // 붐 마이크
+      c.strokeStyle = '#64748B';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.moveTo(-34, -20);
+      if (has('mic_short')) {
+        c.quadraticCurveTo(-28, -14, -22, -14);
+      } else {
+        c.quadraticCurveTo(-26, -9, -13, -11);
+      }
+      c.stroke();
+
+      c.fillStyle = '#1E293B';
+      c.beginPath();
+      c.arc(has('mic_short') ? -22 : -13, has('mic_short') ? -14 : -11, 2.5, 0, Math.PI * 2);
+      c.fill();
+
+      // 7. 보석 호박색 눈, 핑크 코, 입, 볼터치, 수염
+      const drawEye = (ex, ey) => {
+        const eg = c.createRadialGradient(ex, ey - 1, 1, ex, ey, 5.5);
+        eg.addColorStop(0, '#FEF08A');
+        eg.addColorStop(0.6, '#F59E0B');
+        eg.addColorStop(1, '#B45309');
+        c.fillStyle = eg;
+        c.beginPath();
+        c.arc(ex, ey, 5.2, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.ellipse(ex, ey, 2.1, 4.1, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#FFFFFF';
+        c.beginPath();
+        c.arc(ex - 1.6, ey - 1.8, 1.7, 0, Math.PI * 2);
+        c.arc(ex + 1.4, ey + 1.2, 0.9, 0, Math.PI * 2);
+        c.fill();
+      };
+      drawEye(-12.5, -24.5);
+      drawEye(12.5, -24.5);
+
+      // 복숭아빛 볼터치
+      c.fillStyle = 'rgba(253, 164, 175, 0.82)';
+      c.beginPath();
+      c.ellipse(-22, -16.5, 5.2, 3, 0, 0, Math.PI * 2);
+      c.ellipse(22, -16.5, 5.2, 3, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // 수염 (차이점: whisker_missing)
+      c.strokeStyle = '#94A3B8';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(-28, -20); c.lineTo(-39, -22);
+      c.moveTo(-28, -16); c.lineTo(-39, -15);
+      c.moveTo(28, -20); c.lineTo(39, -22);
+      if (!has('whisker_missing')) {
+        c.moveTo(28, -16); c.lineTo(39, -15);
+      }
+      c.stroke();
+
+      // 하트 핑크 코 & 고양이 입 (차이점: mouth_o)
+      c.fillStyle = '#FDA4AF';
+      c.beginPath();
+      c.moveTo(-3.2, -18.5); c.lineTo(3.2, -18.5); c.lineTo(0, -15);
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = '#FFFDF9';
+      c.lineWidth = 2;
+      c.beginPath();
+      if (has('mouth_o')) {
+        c.arc(0, -11.5, 2.7, 0, Math.PI * 2);
+      } else {
+        c.moveTo(-6.5, -12.5);
+        c.quadraticCurveTo(-3.2, -9, 0, -13);
+        c.quadraticCurveTo(3.2, -9, 6.5, -12.5);
+      }
+      c.stroke();
+
+      // 8. 반투명 렌즈 & 얇은 메탈릭 동그란 안경 (차이점: glasses_glare)
+      c.fillStyle = 'rgba(224, 242, 254, 0.14)';
+      c.beginPath();
+      c.arc(-12.5, -24.5, 10, 0, Math.PI * 2);
+      c.arc(12.5, -24.5, 10, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = '#E2E8F0';
+      c.lineWidth = 2.1;
+      c.beginPath();
+      c.arc(-12.5, -24.5, 10, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.arc(12.5, -24.5, 10, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(-2.5, -24.5); c.lineTo(2.5, -24.5);
+      c.stroke();
+
+      // 렌즈 빛반사 사선
+      c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      c.lineWidth = 1.7;
+      c.beginPath();
+      if (has('glasses_glare')) {
+        c.moveTo(-16, -28.5); c.lineTo(-9, -20.5);
+        c.moveTo(9, -28.5); c.lineTo(16, -20.5);
+      } else {
+        c.moveTo(-16, -20.5); c.lineTo(-9, -28.5);
+        c.moveTo(9, -20.5); c.lineTo(16, -28.5);
+      }
+      c.stroke();
+
+      // 9. 뜨개질 질감의 DK 민트 머플러 (차이점: scarf_flip)
+      const scarfGrad = c.createLinearGradient(-22, -3, 22, 10);
+      scarfGrad.addColorStop(0, '#34D399');
+      scarfGrad.addColorStop(1, '#059669');
+      c.fillStyle = scarfGrad;
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.roundRect(-23, -2, 46, 10.5, 5);
+      c.fill();
+      c.stroke();
+
+      // 뜨개질 세로 스티치 라인
+      c.strokeStyle = 'rgba(6, 78, 59, 0.35)';
+      c.lineWidth = 1.4;
+      for (let sx = -16; sx <= 16; sx += 8) {
+        c.beginPath();
+        c.moveTo(sx, -1); c.lineTo(sx, 7.5);
+        c.stroke();
+      }
+
+      // 머플러 자락 + 술(Fringe)
+      const flip = has('scarf_flip');
+      c.fillStyle = '#10B981';
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 2.3;
+      c.beginPath();
+      if (flip) {
+        c.moveTo(-9, 7); c.lineTo(-17, 21); c.lineTo(-6, 22); c.lineTo(-2, 8);
+      } else {
+        c.moveTo(9, 7); c.lineTo(17, 21); c.lineTo(6, 22); c.lineTo(2, 8);
+      }
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // 머플러 흰 줄무늬
+      c.strokeStyle = '#ECFDF5';
+      c.lineWidth = 2;
+      c.beginPath();
+      if (flip) {
+        c.moveTo(-14, 15.5); c.lineTo(-6, 16.5);
+      } else {
+        c.moveTo(14, 15.5); c.lineTo(6, 16.5);
+      }
+      c.stroke();
+
+      // 10. 월즈 황금 왕관 (Stage 4)
+      if (crown) {
+        c.save();
+        c.translate(0, -54);
+        const cg = c.createLinearGradient(-16, -12, 16, 6);
+        cg.addColorStop(0, '#FEF08A');
+        cg.addColorStop(0.5, '#F59E0B');
+        cg.addColorStop(1, '#B45309');
+        c.fillStyle = cg;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(-15, 5);
+        c.lineTo(-18, -9);
+        c.lineTo(-7, -2);
+        c.lineTo(0, -14);
+        c.lineTo(7, -2);
+        c.lineTo(18, -9);
+        c.lineTo(15, 5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // 중앙 보석 (차이점: s4_crown_gem)
+        c.fillStyle = has('s4_crown_gem') ? '#10B981' : '#A855F7';
+        c.beginPath();
+        c.arc(0, -1, 3.2, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      // 11. 핑크 젤리 육구 앞발
+      c.fillStyle = bodyGrad;
+      c.strokeStyle = '#1E293B';
+      c.lineWidth = 2.4;
+      if (armPose === 'raise') {
+        c.save();
+        c.translate(-25, -8);
+        c.rotate(-0.45);
+        c.beginPath(); c.ellipse(0, 0, 6.8, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        drawPinkPawPads(c, 0, -2, 0.85);
+        c.restore();
+
+        c.save();
+        c.translate(25, -8);
+        c.rotate(0.45);
+        c.beginPath(); c.ellipse(0, 0, 6.8, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        drawPinkPawPads(c, 0, -2, 0.85);
+        c.restore();
+      } else if (armPose === 'hold') {
+        c.beginPath(); c.ellipse(-18, 9, 6.5, 9.5, -0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(18, 9, 6.5, 9.5, 0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else {
+        c.beginPath(); c.ellipse(-22, 9, 6.5, 10, 0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(22, 9, 6.5, 10, -0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      }
+
+      c.restore();
+    }
+
+    // =========================================================
+    // 5. 4개 스테이지 고밀도 일러스트 & 540x360 좌표 후보 정의
+    // =========================================================
+    const STAGE_CANDIDATES = {
+      1: [
+        { id: 's1_clock', x: 76, y: 48, r: 28, label: '경기장 전광판 스코어' },
+        { id: 's1_banner_star', x: 270, y: 38, r: 28, label: 'DK 현수막 왼쪽 별' },
+        { id: 's1_trophy_ribbon', x: 466, y: 74, r: 28, label: 'LCK 트로피 리본 색' },
+        { id: 's1_mon_left_icon', x: 136, y: 158, r: 30, label: '왼쪽 모니터 협곡 미니맵' },
+        { id: 's1_mon_right_bar', x: 404, y: 158, r: 30, label: '오른쪽 모니터 체력 게이지' },
+        { id: 'glasses_glare', x: 270, y: 146, r: 24, label: '안경 렌즈 빛반사 각도' },
+        { id: 'whisker_missing', x: 308, y: 156, r: 22, label: '오른쪽 고양이 수염' },
+        { id: 'scarf_flip', x: 270, y: 186, r: 24, label: '민트 머플러 자락 방향' },
+        { id: 's1_can_color', x: 74, y: 238, r: 26, label: '에너지 드링크 캔 색상' },
+        { id: 's1_ramen_steam', x: 132, y: 244, r: 26, label: '고양이 컵라면 위 김 모양' },
+        { id: 's1_kb_key', x: 244, y: 284, r: 26, label: 'RGB 키보드 포인트 키캡' },
+        { id: 's1_sticker', x: 462, y: 286, r: 28, label: '데스크 고양이 스티커 문구' },
+      ],
+      2: [
+        { id: 's2_flag_left', x: 66, y: 56, r: 28, label: '왼쪽 만국기 배경 색' },
+        { id: 's2_flag_right', x: 474, y: 56, r: 28, label: '오른쪽 만국기 중앙 문양' },
+        { id: 's2_spotlight', x: 270, y: 36, r: 32, label: '천장 스포트라이트 갯수' },
+        { id: 'ear_inner_missing', x: 292, y: 118, r: 22, label: '오른쪽 귓속 핑크색' },
+        { id: 'mic_short', x: 234, y: 158, r: 22, label: '헤드셋 마이크 길이' },
+        { id: 'tail_tip', x: 326, y: 196, r: 22, label: '꼬리 끝 하얀 털 포인트' },
+        { id: 's2_msi_gem', x: 270, y: 210, r: 26, label: '황금 MSI 트로피 중앙 보석' },
+        { id: 's2_poro_tongue', x: 112, y: 278, r: 28, label: '왼쪽 포로 인형 핑크 혀' },
+        { id: 's2_cat_plush_bow', x: 428, y: 278, r: 28, label: '오른쪽 고양이 인형 리본' },
+        { id: 's2_cam_flash', x: 58, y: 192, r: 26, label: '관중석 카메라 플래시 크기' },
+        { id: 's2_ribbon_curl', x: 484, y: 194, r: 26, label: '오른쪽 축하 리본 색상' },
+      ],
+      3: [
+        { id: 's3_moon_crescent', x: 70, y: 58, r: 28, label: '밤하늘 초승달 방향' },
+        { id: 's3_turret_gem', x: 468, y: 92, r: 28, label: '미드 포탑 수정 색' },
+        { id: 's3_orb_top', x: 270, y: 54, r: 26, label: '상단 신드라 구체 코어 색' },
+        { id: 's3_orb_left', x: 152, y: 148, r: 26, label: '왼쪽 구체 옆 별빛 유무' },
+        { id: 's3_orb_right', x: 388, y: 148, r: 26, label: '오른쪽 구체 크기' },
+        { id: 'headset_color', x: 270, y: 142, r: 26, label: '헤드셋 LED 색상' },
+        { id: 'mouth_o', x: 270, y: 172, r: 20, label: '고양이 입 표정' },
+        { id: 's3_book_left', x: 96, y: 262, r: 28, label: '왼쪽 마법서 책갈피 리본' },
+        { id: 's3_rune_center', x: 270, y: 302, r: 32, label: '석조 다리 마법진 룬 문구' },
+        { id: 's3_potion_right', x: 446, y: 264, r: 28, label: '오른쪽 마나 포션 액체 색' },
+        { id: 's3_star_cluster', x: 176, y: 54, r: 26, label: '은하수 쌍둥이 별 위치' },
+      ],
+      4: [
+        { id: 's4_firework_left', x: 82, y: 62, r: 28, label: '왼쪽 밤하늘 불꽃놀이 색' },
+        { id: 's4_firework_right', x: 458, y: 62, r: 28, label: '오른쪽 별 불꽃놀이 크기' },
+        { id: 's4_crown_gem', x: 270, y: 96, r: 22, label: '황금 왕관 중앙 보석 색' },
+        { id: 'glasses_glare', x: 270, y: 138, r: 22, label: '안경 빛반사 각도' },
+        { id: 'scarf_flip', x: 270, y: 184, r: 22, label: '민트 머플러 자락 방향' },
+        { id: 's4_cup_handle', x: 232, y: 206, r: 22, label: '소환사의 컵 왼쪽 손잡이' },
+        { id: 's4_cup_emblem', x: 270, y: 210, r: 22, label: '소환사의 컵 중앙 보석' },
+        { id: 's4_aura_color', x: 192, y: 174, r: 28, label: '장로 드래곤 불꽃 오라 색' },
+        { id: 's4_confetti_star', x: 122, y: 262, r: 26, label: '좌하단 별빛 색종이 색' },
+        { id: 's4_banner_text', x: 270, y: 316, r: 32, label: '시상대 황금 명판 문구' },
+        { id: 's4_trophy_mini', x: 424, y: 270, r: 28, label: '우하단 미니 트로피 개수' },
+        { id: 'tail_angle', x: 318, y: 204, r: 22, label: '검은 고양이 꼬리 각도' },
+      ],
+    };
+
+    function renderScene(c, stageNum, isModified) {
+      const has = (id) => isModified && game.activeDiffSet.has(id);
+      const t = game.ambientTime;
+
+      c.save();
+      c.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+      if (stageNum === 1) {
+        // =========================================================
+        // STAGE 1: LCK 결승 부스 일러스트 (540x360)
+        // =========================================================
+        const bg = c.createLinearGradient(0, 0, 0, LOGICAL_H);
+        bg.addColorStop(0, '#0F172A');
+        bg.addColorStop(0.55, '#1E293B');
+        bg.addColorStop(1, '#334155');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // 경기장 관중석 실루엣 & 민트/화이트 응원봉 물결
+        c.fillStyle = '#0B1120';
+        for (let cx = 20; cx < LOGICAL_W; cx += 28) {
+          c.beginPath();
+          c.arc(cx, 178 + (cx % 3) * 4, 13, 0, Math.PI * 2);
+          c.fill();
+        }
+        for (let lx = 26; lx < LOGICAL_W; lx += 34) {
+          const glow = 0.55 + Math.sin(t * 3 + lx) * 0.25;
+          c.fillStyle = lx % 68 === 0 ? `rgba(16, 185, 129, ${glow})` : `rgba(224, 242, 254, ${glow})`;
+          c.beginPath();
+          c.roundRect(lx, 152 + Math.sin(t * 2 + lx) * 2, 4, 15, 2);
+          c.fill();
+        }
+
+        // 유리 방음 부스 프레임 & 대각선 반사광
+        c.fillStyle = 'rgba(224, 242, 254, 0.08)';
+        c.fillRect(16, 14, LOGICAL_W - 32, 224);
+        c.strokeStyle = '#64748B';
+        c.lineWidth = 4;
+        c.strokeRect(16, 14, LOGICAL_W - 32, 224);
+
+        c.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        c.beginPath();
+        c.moveTo(45, 16); c.lineTo(95, 16); c.lineTo(55, 236); c.lineTo(18, 236);
+        c.closePath();
+        c.fill();
+
+        // 전광판 스코어보드 (s1_clock)
+        c.fillStyle = '#090D16';
+        c.strokeStyle = '#10B981';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.roundRect(32, 28, 88, 38, 10);
+        c.fill(); c.stroke();
+        c.fillStyle = '#34D399';
+        c.font = 'bold 17px "Jua", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(has('s1_clock') ? '3 : 1' : '3 : 0', 76, 48);
+
+        // 상단 Dplus KIA 현수막 (s1_banner_star)
+        const banGrad = c.createLinearGradient(162, 22, 378, 54);
+        banGrad.addColorStop(0, '#ECFDF5');
+        banGrad.addColorStop(1, '#D1FAE5');
+        c.fillStyle = banGrad;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.roundRect(162, 22, 216, 32, 12);
+        c.fill(); c.stroke();
+        c.fillStyle = '#1E293B';
+        c.font = 'bold 14px "Jua", sans-serif';
+        c.fillText('DPLUS KIA · SHOWMAKER', 278, 39);
+        drawStarShape(c, 182, 38, 8, has('s1_banner_star') ? '#A855F7' : '#FBBF24');
+
+        // 우측 상단 선반 위 실버 LCK 트로피 (s1_trophy_ribbon)
+        c.fillStyle = '#475569';
+        c.fillRect(432, 96, 68, 7);
+        c.save();
+        c.translate(466, 74);
+        const cupG = c.createLinearGradient(-14, -20, 14, 10);
+        cupG.addColorStop(0, '#F8FAFC');
+        cupG.addColorStop(0.5, '#CBD5E1');
+        cupG.addColorStop(1, '#64748B');
+        c.fillStyle = cupG;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(-14, -20); c.lineTo(14, -20); c.lineTo(9, 10); c.lineTo(-9, 10);
+        c.closePath();
+        c.fill(); c.stroke();
+        c.fillStyle = '#1E293B';
+        c.fillRect(-12, 10, 24, 10);
+        // 트로피 리본
+        c.fillStyle = has('s1_trophy_ribbon') ? '#F43F5E' : '#10B981';
+        c.beginPath();
+        c.moveTo(-10, -6); c.lineTo(10, -6); c.lineTo(13, 4); c.lineTo(-13, 4);
+        c.closePath();
+        c.fill();
+        c.restore();
+
+        // 게이밍 체어 등받이 실루엣
+        c.fillStyle = '#1E293B';
+        c.strokeStyle = '#10B981';
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.roundRect(222, 118, 96, 118, 22);
+        c.fill(); c.stroke();
+
+        // 중앙 쇼메이커 검은 고양이
+        drawRichShowMakerCat(c, 270, 174, 1.08, { has, armPose: 'normal' });
+
+        // 왼쪽 게이밍 모니터 (소환사의 협곡 미니맵 디테일 - s1_mon_left_icon)
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.roundRect(74, 116, 124, 82, 10);
+        c.fill();
+        c.fillStyle = '#064E3B';
+        c.fillRect(80, 122, 112, 70);
+        // 협곡 강가 & 3라인 표현
+        c.strokeStyle = '#38BDF8';
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(86, 128); c.lineTo(186, 186);
+        c.stroke();
+        c.strokeStyle = '#A7F3D0';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(86, 186); c.lineTo(186, 128);
+        c.stroke();
+        drawStarShape(c, 136, 158, 13, has('s1_mon_left_icon') ? '#10B981' : '#FBBF24', has('s1_mon_left_icon') ? 0.6 : 0);
+
+        // 오른쪽 게이밍 모니터 (챔피언 체력/마나 HUD 바 - s1_mon_right_bar)
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.roundRect(342, 116, 124, 82, 10);
+        c.fill();
+        c.fillStyle = '#1E1B4B';
+        c.fillRect(348, 122, 112, 70);
+        // 챔피언 초상화 원 & HP/MP 바
+        c.fillStyle = '#C084FC';
+        c.beginPath(); c.arc(368, 156, 13, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#334155';
+        c.fillRect(387, 146, 65, 11);
+        c.fillStyle = has('s1_mon_right_bar') ? '#EF4444' : '#10B981';
+        c.fillRect(387, 146, has('s1_mon_right_bar') ? 26 : 58, 11);
+        c.fillStyle = '#38BDF8';
+        c.fillRect(387, 161, 50, 7);
+
+        // 데스크 상판 & DK 장패드
+        const deskG = c.createLinearGradient(0, 236, 0, LOGICAL_H);
+        deskG.addColorStop(0, '#F8FAFC');
+        deskG.addColorStop(1, '#E2E8F0');
+        c.fillStyle = deskG;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.roundRect(18, 236, LOGICAL_W - 36, 110, 16);
+        c.fill(); c.stroke();
+
+        // 장패드 매트
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.roundRect(172, 250, 236, 82, 12);
+        c.fill();
+        c.strokeStyle = '#10B981';
+        c.lineWidth = 2;
+        c.strokeRect(178, 256, 224, 70);
+
+        // 에너지 드링크 캔 + 물방울 (s1_can_color)
+        c.fillStyle = has('s1_can_color') ? '#38BDF8' : '#10B981';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.roundRect(60, 214, 26, 44, 6);
+        c.fill(); c.stroke();
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(65, 226, 16, 8);
+        c.fillStyle = '#BAE6FD';
+        c.beginPath(); c.arc(81, 222, 2.2, 0, Math.PI * 2); c.arc(64, 244, 2, 0, Math.PI * 2); c.fill();
+
+        // 김이 모락모락 나는 고양이 컵라면 (s1_ramen_steam)
+        c.fillStyle = '#FFFDF9';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(114, 246); c.lineTo(150, 246); c.lineTo(144, 282); c.lineTo(120, 282);
+        c.closePath();
+        c.fill(); c.stroke();
+        c.fillStyle = '#FDA4AF';
+        c.fillRect(117, 255, 30, 8);
+        // 컵라면 위 김 줄기 (2줄 vs 하트 김)
+        c.strokeStyle = '#94A3B8';
+        c.lineWidth = 2;
+        if (has('s1_ramen_steam')) {
+          c.strokeStyle = '#F472B6';
+          c.beginPath();
+          c.arc(132, 232, 6, 0, Math.PI * 2);
+          c.stroke();
+        } else {
+          c.beginPath();
+          c.moveTo(126, 240); c.quadraticCurveTo(122, 232, 127, 225);
+          c.moveTo(138, 240); c.quadraticCurveTo(142, 232, 137, 225);
+          c.stroke();
+        }
+
+        // RGB 기계식 키보드 (s1_kb_key)
+        c.fillStyle = '#334155';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.roundRect(190, 268, 138, 42, 8);
+        c.fill(); c.stroke();
+        for (let r = 0; r < 2; r += 1) {
+          for (let col = 0; col < 8; col += 1) {
+            const isPoint = r === 0 && col === 3;
+            c.fillStyle = isPoint ? (has('s1_kb_key') ? '#F43F5E' : '#10B981') : '#F1F5F9';
+            c.fillRect(197 + col * 16, 275 + r * 14, 12, 10);
+          }
+        }
+
+        // 게이밍 마우스
+        c.fillStyle = '#0F172A';
+        c.beginPath();
+        c.ellipse(366, 290, 14, 21, 0, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#10B981';
+        c.fillRect(363, 275, 6, 11);
+
+        // 데스크 우측 고양이 스티커 (s1_sticker)
+        c.save();
+        c.translate(462, 286);
+        c.fillStyle = '#FEF3C7';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.arc(0, 0, 21, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.fillStyle = '#1E293B';
+        c.font = 'bold 13px "Jua", sans-serif';
+        c.fillText(has('s1_sticker') ? 'GG!' : 'DK!', 0, 1);
+        c.restore();
+
+      } else if (stageNum === 2) {
+        // =========================================================
+        // STAGE 2: MSI 국제전 무대 일러스트 (540x360)
+        // =========================================================
+        const bg = c.createLinearGradient(0, 0, 0, LOGICAL_H);
+        bg.addColorStop(0, '#0F172A');
+        bg.addColorStop(0.55, '#1E1B4B');
+        bg.addColorStop(1, '#312E81');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // 무대 대형 아치 프레임
+        c.strokeStyle = '#38BDF8';
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(270, 240, 235, Math.PI, 0);
+        c.stroke();
+
+        // 천장 입체 스포트라이트 빔 (s2_spotlight)
+        const beams = has('s2_spotlight') ? [190, 350] : [165, 270, 375];
+        beams.forEach((bx) => {
+          const beamG = c.createLinearGradient(bx, 16, bx, 250);
+          beamG.addColorStop(0, 'rgba(254, 240, 138, 0.34)');
+          beamG.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          c.fillStyle = beamG;
+          c.beginPath();
+          c.moveTo(bx, 16);
+          c.lineTo(bx - 54, 250);
+          c.lineTo(bx + 54, 250);
+          c.closePath();
+          c.fill();
+
+          c.fillStyle = '#FBBF24';
+          c.strokeStyle = '#1E293B';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.arc(bx, 22, 8, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+        });
+
+        // 왼쪽 만국기 (s2_flag_left)
+        c.fillStyle = has('s2_flag_left') ? '#F43F5E' : '#38BDF8';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.roundRect(38, 36, 56, 38, 6);
+        c.fill(); c.stroke();
+        c.fillStyle = '#FFFFFF';
+        c.beginPath(); c.arc(66, 55, 10, 0, Math.PI * 2); c.fill();
+
+        // 오른쪽 만국기 (s2_flag_right)
+        c.fillStyle = '#10B981';
+        c.beginPath();
+        c.roundRect(446, 36, 56, 38, 6);
+        c.fill(); c.stroke();
+        if (has('s2_flag_right')) {
+          drawStarShape(c, 474, 55, 11, '#FBBF24');
+        } else {
+          c.fillStyle = '#FBBF24';
+          c.fillRect(469, 43, 10, 24);
+          c.fillRect(462, 50, 24, 10);
+        }
+
+        // 관중석 카메라 플래시 (s2_cam_flash)
+        drawStarShape(c, 58, 192, has('s2_cam_flash') ? 17 : 10, '#FEF08A', 0.25);
+
+        // 우측 축하 리본 스트리머 (s2_ribbon_curl)
+        c.strokeStyle = has('s2_ribbon_curl') ? '#F472B6' : '#2DD4BF';
+        c.lineWidth = 5;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(482, 166);
+        c.quadraticCurveTo(498, 184, 480, 200);
+        c.quadraticCurveTo(466, 214, 488, 228);
+        c.stroke();
+
+        // 무대 시상대 & 레드&골드 카펫
+        const stageG = c.createLinearGradient(0, 248, 0, LOGICAL_H);
+        stageG.addColorStop(0, '#F8FAFC');
+        stageG.addColorStop(1, '#CBD5E1');
+        c.fillStyle = stageG;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.ellipse(270, 294, 246, 48, 0, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+
+        // 중앙 레드 카펫 러너
+        c.fillStyle = '#E11D48';
+        c.beginPath();
+        c.moveTo(216, 248); c.lineTo(324, 248); c.lineTo(346, 338); c.lineTo(194, 338);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = '#FBBF24';
+        c.lineWidth = 2.5;
+        c.stroke();
+
+        // 중앙 쇼메이커 검은 고양이
+        drawRichShowMakerCat(c, 270, 174, 1.08, { has, armPose: 'hold' });
+
+        // 날개 달린 황금 MSI 트로피 (s2_msi_gem)
+        c.save();
+        c.translate(270, 208);
+        // 날개 장식
+        c.fillStyle = '#FEF08A';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-16, -6); c.quadraticCurveTo(-30, -18, -24, 2); c.closePath();
+        c.moveTo(16, -6); c.quadraticCurveTo(30, -18, 24, 2); c.closePath();
+        c.fill(); c.stroke();
+
+        // 컵 본체
+        const msiG = c.createLinearGradient(-18, -18, 18, 14);
+        msiG.addColorStop(0, '#FEF08A');
+        msiG.addColorStop(0.5, '#F59E0B');
+        msiG.addColorStop(1, '#B45309');
+        c.fillStyle = msiG;
+        c.beginPath();
+        c.moveTo(-18, -18); c.lineTo(18, -18); c.lineTo(12, 13); c.lineTo(-12, 13);
+        c.closePath();
+        c.fill(); c.stroke();
+
+        c.fillStyle = has('s2_msi_gem') ? '#EF4444' : '#38BDF8';
+        c.beginPath();
+        c.arc(0, -3, 6, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.restore();
+
+        // 왼쪽 복슬복슬 포로 인형 (s2_poro_tongue)
+        c.save();
+        c.translate(112, 276);
+        c.fillStyle = '#FFFFFF';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.arc(0, 0, 26, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        // 뿔
+        c.fillStyle = '#D97706';
+        c.beginPath();
+        c.arc(-16, -20, 6.5, 0, Math.PI * 2);
+        c.arc(16, -20, 6.5, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        // 눈 & 핑크 혀
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.arc(-8, -4, 3, 0, Math.PI * 2);
+        c.arc(8, -4, 3, 0, Math.PI * 2);
+        c.fill();
+        if (!has('s2_poro_tongue')) {
+          c.fillStyle = '#FB7185';
+          c.beginPath();
+          c.ellipse(0, 9, 6.5, 9, 0, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+        }
+        c.restore();
+
+        // 오른쪽 리본 고양이 인형 (s2_cat_plush_bow)
+        c.save();
+        c.translate(428, 276);
+        c.fillStyle = '#FEF3C7';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.arc(0, 0, 25, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.beginPath();
+        c.moveTo(-19, -13); c.lineTo(-15, -29); c.lineTo(-5, -20);
+        c.moveTo(19, -13); c.lineTo(15, -29); c.lineTo(5, -20);
+        c.fill(); c.stroke();
+        c.fillStyle = '#1E293B';
+        c.beginPath(); c.arc(-7, -3, 2.5, 0, Math.PI * 2); c.arc(7, -3, 2.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = has('s2_cat_plush_bow') ? '#38BDF8' : '#F472B6';
+        c.beginPath();
+        c.arc(0, 19, 6.5, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.restore();
+
+      } else if (stageNum === 3) {
+        // =========================================================
+        // STAGE 3: 월즈 4강 미드 석조 다리 & 신드라 구체 일러스트 (540x360)
+        // =========================================================
+        const bg = c.createLinearGradient(0, 0, 0, LOGICAL_H);
+        bg.addColorStop(0, '#090D16');
+        bg.addColorStop(0.55, '#2E1065');
+        bg.addColorStop(1, '#1E1B4B');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // 은하수 성운 구름
+        const neb = c.createRadialGradient(270, 95, 20, 270, 95, 240);
+        neb.addColorStop(0, 'rgba(168, 85, 247, 0.3)');
+        neb.addColorStop(0.6, 'rgba(56, 189, 248, 0.14)');
+        neb.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        c.fillStyle = neb;
+        c.fillRect(0, 0, LOGICAL_W, 240);
+
+        // 밤하늘 초승달 (s3_moon_crescent)
+        c.save();
+        c.translate(70, 58);
+        if (has('s3_moon_crescent')) c.scale(-1, 1);
+        c.fillStyle = '#FEF08A';
+        c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#090D16';
+        c.beginPath(); c.arc(8, -4, 16, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        // 은하수 쌍둥이 별 (s3_star_cluster)
+        drawStarShape(c, 168, 52, 7.5, '#FDE047', 0, null);
+        drawStarShape(c, has('s3_star_cluster') ? 196 : 186, has('s3_star_cluster') ? 42 : 66, 6.5, '#38BDF8', 0, null);
+
+        // 미드 외곽 포탑 석조 건축물 & 수정 (s3_turret_gem)
+        c.fillStyle = '#334155';
+        c.strokeStyle = '#0F172A';
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.moveTo(444, 212); c.lineTo(454, 108); c.lineTo(482, 108); c.lineTo(492, 212);
+        c.closePath();
+        c.fill(); c.stroke();
+        c.fillStyle = has('s3_turret_gem') ? '#EF4444' : '#38BDF8';
+        c.beginPath();
+        c.arc(468, 92, 11, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+
+        // 미드 석조 다리 바닥 & 난간
+        const bridgeG = c.createLinearGradient(0, 232, 0, LOGICAL_H);
+        bridgeG.addColorStop(0, '#334155');
+        bridgeG.addColorStop(1, '#1E293B');
+        c.fillStyle = bridgeG;
+        c.fillRect(0, 232, LOGICAL_W, 128);
+        c.strokeStyle = '#64748B';
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(0, 232); c.lineTo(LOGICAL_W, 232); c.stroke();
+
+        // 바닥 빛나는 마법진 룬 (s3_rune_center)
+        c.save();
+        c.translate(270, 302);
+        c.strokeStyle = '#2DD4BF';
+        c.lineWidth = 2.8;
+        c.beginPath();
+        c.ellipse(0, 0, 142, 32, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.strokeStyle = 'rgba(168, 85, 247, 0.6)';
+        c.beginPath();
+        c.ellipse(0, 0, 114, 22, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = '#E9D5FF';
+        c.font = 'bold 16px "Jua", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(has('s3_rune_center') ? '✦ MID GAP ✦' : '★ SYNDRA ★', 0, 0);
+        c.restore();
+
+        // 공중 부양 쇼메이커 검은 고양이
+        drawRichShowMakerCat(c, 270, 174, 1.05, { has, armPose: 'raise' });
+
+        // 신드라 어둠 구체 3개 (s3_orb_top, s3_orb_left, s3_orb_right)
+        const drawDarkOrb = (ox, oy, r, innerCol) => {
+          c.save();
+          c.strokeStyle = 'rgba(192, 132, 252, 0.5)';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.ellipse(ox, oy, r + 9, r * 0.45, -0.35, 0, Math.PI * 2);
+          c.stroke();
+
+          const g = c.createRadialGradient(ox - 4, oy - 4, 2, ox, oy, r);
+          g.addColorStop(0, innerCol);
+          g.addColorStop(0.55, '#9333EA');
+          g.addColorStop(1, '#3B0764');
+          c.fillStyle = g;
+          c.strokeStyle = '#F3E8FF';
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.arc(ox, oy, r, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+          c.restore();
+        };
+
+        drawDarkOrb(270, 54, 20, has('s3_orb_top') ? '#2DD4BF' : '#F3E8FF');
+        drawDarkOrb(152, 148, 19, '#F3E8FF');
+        if (!has('s3_orb_left')) {
+          drawStarShape(c, 130, 130, 7, '#FBBF24', 0, null);
+        }
+        drawDarkOrb(388, 148, has('s3_orb_right') ? 12 : 20, '#F3E8FF');
+
+        // 왼쪽 펼쳐진 고대 마법서 (s3_book_left)
+        c.save();
+        c.translate(96, 262);
+        c.fillStyle = '#6B21A8';
+        c.strokeStyle = '#F8FAFC';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.roundRect(-24, -18, 48, 36, 6);
+        c.fill(); c.stroke();
+        c.fillStyle = '#FEF3C7';
+        c.fillRect(-20, -14, 18, 28);
+        c.fillRect(2, -14, 18, 28);
+        c.fillStyle = has('s3_book_left') ? '#F43F5E' : '#FBBF24';
+        c.fillRect(-3, -18, 6, 44);
+        c.restore();
+
+        // 오른쪽 마나 포션 병 (s3_potion_right)
+        c.save();
+        c.translate(446, 264);
+        c.fillStyle = has('s3_potion_right') ? '#10B981' : '#38BDF8';
+        c.strokeStyle = '#F8FAFC';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.arc(0, 5, 16, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.fillStyle = '#D97706';
+        c.fillRect(-6, -16, 12, 8);
+        c.restore();
+
+      } else if (stageNum === 4) {
+        // =========================================================
+        // STAGE 4: 월즈 결승 & 소환사의 컵 일러스트 (540x360)
+        // =========================================================
+        const bg = c.createLinearGradient(0, 0, 0, LOGICAL_H);
+        bg.addColorStop(0, '#0F172A');
+        bg.addColorStop(0.5, '#312E81');
+        bg.addColorStop(1, '#FEF3C7');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // 결승 경기장 돔 아치
+        c.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(270, 270, 250, Math.PI, 0);
+        c.stroke();
+
+        // 왼쪽 불꽃놀이 (s4_firework_left)
+        const fwCol = has('s4_firework_left') ? '#38BDF8' : '#F472B6';
+        for (let i = 0; i < 10; i += 1) {
+          const ang = (i * Math.PI) / 5;
+          c.strokeStyle = fwCol;
+          c.lineWidth = 2.8;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(82 + Math.cos(ang) * 7, 62 + Math.sin(ang) * 7);
+          c.lineTo(82 + Math.cos(ang) * 26, 62 + Math.sin(ang) * 26);
+          c.stroke();
+        }
+
+        // 오른쪽 별 불꽃놀이 (s4_firework_right)
+        drawStarShape(c, 458, 62, has('s4_firework_right') ? 13 : 22, '#FBBF24', 0.25);
+
+        // 쏟아지는 황금/민트 색종이 조각
+        const confColors = ['#10B981', '#FBBF24', '#F472B6', '#38BDF8'];
+        for (let cf = 0; cf < 14; cf += 1) {
+          const cx = 44 + ((cf * 37) % (LOGICAL_W - 88));
+          const cy = 28 + ((cf * 23 + Math.sin(t * 2 + cf) * 4) % 165);
+          c.fillStyle = confColors[cf % confColors.length];
+          c.fillRect(cx, cy, 7, 4);
+        }
+
+        // 대리석 & 골드 챔피언 시상대
+        const podG = c.createLinearGradient(80, 286, 460, 344);
+        podG.addColorStop(0, '#1E293B');
+        podG.addColorStop(1, '#0F172A');
+        c.fillStyle = podG;
+        c.strokeStyle = '#FBBF24';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.roundRect(84, 286, 372, 56, 16);
+        c.fill(); c.stroke();
+
+        // 하단 황금 명판 (s4_banner_text)
+        c.fillStyle = '#FBBF24';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.roundRect(156, 298, 228, 32, 10);
+        c.fill(); c.stroke();
+        c.fillStyle = '#1E293B';
+        c.font = 'bold 14px "Jua", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(has('s4_banner_text') ? 'WORLDS 2026 MVP' : 'WORLDS CHAMPION', 270, 315);
+
+        // 황금 왕관 & 장로 드래곤 오라 쇼메이커 고양이
+        drawRichShowMakerCat(c, 270, 170, 1.08, {
+          has,
+          crown: true,
+          elderAura: true,
+          armPose: 'hold',
+        });
+
+        // 다층 소환사의 컵 (s4_cup_handle, s4_cup_emblem)
+        c.save();
+        c.translate(270, 206);
+        const scG = c.createLinearGradient(-20, -20, 20, 16);
+        scG.addColorStop(0, '#FEF9C3');
+        scG.addColorStop(0.5, '#FACC15');
+        scG.addColorStop(1, '#CA8A04');
+        c.fillStyle = scG;
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(-20, -19); c.lineTo(20, -19); c.lineTo(14, 14); c.lineTo(-14, 14);
+        c.closePath();
+        c.fill(); c.stroke();
+
+        // 받침대
+        c.fillStyle = '#1E293B';
+        c.fillRect(-14, 14, 28, 7);
+
+        // 컵 손잡이 (왼쪽 손잡이 유무)
+        c.beginPath();
+        if (!has('s4_cup_handle')) {
+          c.moveTo(-20, -14); c.quadraticCurveTo(-30, -14, -27, -2); c.quadraticCurveTo(-24, 3, -16, 1);
+        }
+        c.moveTo(20, -14); c.quadraticCurveTo(30, -14, 27, -2); c.quadraticCurveTo(24, 3, 16, 1);
+        c.stroke();
+
+        // 중앙 문장 보석
+        c.fillStyle = has('s4_cup_emblem') ? '#EF4444' : '#10B981';
+        c.beginPath();
+        c.arc(0, -3, 6, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.restore();
+
+        // 좌하단 별빛 색종이 (s4_confetti_star)
+        drawStarShape(c, 122, 262, 13, has('s4_confetti_star') ? '#A855F7' : '#FBBF24');
+
+        // 우하단 미니 트로피 (s4_trophy_mini)
+        c.fillStyle = '#FBBF24';
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.arc(414, 270, 10, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        if (!has('s4_trophy_mini')) {
+          c.beginPath();
+          c.arc(438, 270, 10, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+        }
+      }
+
+      drawInteractiveMarkers(c);
+      c.restore();
+    }
+
+    function drawInteractiveMarkers(c) {
+      game.diffs.forEach((d) => {
+        if (d.found || game.revealAll) {
+          c.save();
+          c.strokeStyle = d.found ? '#10B981' : '#F43F5E';
+          c.lineWidth = 3.8;
+          c.beginPath();
+          c.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          c.stroke();
+
+          c.fillStyle = d.found ? 'rgba(16, 185, 129, 0.16)' : 'rgba(244, 63, 94, 0.16)';
+          c.fill();
+          c.restore();
+        }
+      });
+
+      if (game.hintPulse && game.hintPulse.timer > 0) {
+        const pulseR = 28 + Math.sin(game.hintPulse.timer * 14) * 9;
+        c.save();
+        c.strokeStyle = '#A855F7';
+        c.lineWidth = 3.8;
+        c.setLineDash([7, 5]);
+        c.beginPath();
+        c.arc(game.hintPulse.x, game.hintPulse.y, pulseR, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      }
+
+      game.wrongMarks.forEach((wm) => {
+        c.save();
+        c.globalAlpha = Math.min(1, wm.timer * 1.8);
+        c.strokeStyle = '#EF4444';
+        c.lineWidth = 4.2;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(wm.x - 13, wm.y - 13); c.lineTo(wm.x + 13, wm.y + 13);
+        c.moveTo(wm.x + 13, wm.y - 13); c.lineTo(wm.x - 13, wm.y + 13);
+        c.stroke();
+
+        c.font = 'bold 14px "Jua", sans-serif';
+        c.fillStyle = '#DC2626';
+        c.textAlign = 'center';
+        c.fillText('-5초!', wm.x, wm.y - 18);
+        c.restore();
+      });
+    }
+
+    // =========================================================
+    // 6. 고해상도 Retina 스케일링 & 홈 마스코트 프리뷰
+    // =========================================================
+    function setupHighDPICanvas(cvs, context) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      cvs.width = LOGICAL_W * dpr;
+      cvs.height = LOGICAL_H * dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawHomeMascotPreview() {
+      const pCvs = document.getElementById('mascot-preview');
+      if (!pCvs) return;
+      const pCtx = pCvs.getContext('2d');
+      pCtx.clearRect(0, 0, 260, 260);
+      const allCleared = saveData.cleared[1] && saveData.cleared[2] && saveData.cleared[3] && saveData.cleared[4];
+      drawRichShowMakerCat(pCtx, 130, 152, 2.05, {
+        crown: allCleared,
+        elderAura: allCleared,
+        armPose: 'normal',
+      });
+    }
+
+    // =========================================================
+    // 7. 스테이지 시작 / 클릭 판정 / 힌트 / 루프
+    // =========================================================
+    function startRoadMode() {
+      game.isRoad = true;
+      game.hintsLeft = 2;
+      game.hintsUsedTotal = 0;
+      game.mistakesTotal = 0;
+      game.accumulatedTime = 0;
+      sfx('meow');
+      beginStage(1);
+    }
+
+    function startSingleStage(stageNum) {
+      game.isRoad = false;
+      game.hintsLeft = 2;
+      game.hintsUsedTotal = 0;
+      game.mistakesTotal = 0;
+      game.accumulatedTime = 0;
+      sfx('meow');
+      beginStage(stageNum);
+    }
+
+    function beginStage(stageNum) {
+      const meta = STAGE_META[stageNum];
+      game.stage = stageNum;
+      game.timeLeft = meta.time;
+      game.mistakesStage = 0;
+      game.wrongMarks = [];
+      game.hintPulse = null;
+      game.revealAll = false;
+
+      const pool = [...STAGE_CANDIDATES[stageNum]].sort(() => Math.random() - 0.5);
+      const chosen = pool.slice(0, meta.count).map((item) => ({
+        ...item,
+        found: false,
+      }));
+      game.diffs = chosen;
+      game.activeDiffSet = new Set(chosen.map((d) => d.id));
+
+      document.getElementById('modal-stage').classList.add('hidden');
+      document.getElementById('modal-champion').classList.add('hidden');
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-game').classList.remove('hidden');
+      document.getElementById('btn-home-top').classList.remove('hidden');
+
+      setupHighDPICanvas(origCanvas, origCtx);
+      setupHighDPICanvas(diffCanvas, diffCtx);
+
+      game.active = true;
+      game.lastTick = performance.now();
+      updateGameHUD();
+      redrawBothCanvases();
+    }
+
+    function updateGameHUD() {
+      const meta = STAGE_META[game.stage];
+      const foundCount = game.diffs.filter((d) => d.found).length;
+      document.getElementById('hud-stage-tag').textContent = `STAGE ${game.stage} · ${meta.short}`;
+
+      const dotsWrap = document.getElementById('hud-found-dots');
+      dotsWrap.innerHTML = game.diffs
+        .map((d) =>
+          d.found
+            ? '<span class="w-3.5 h-3.5 rounded-full bg-dkMint border border-ink inline-block"></span>'
+            : '<span class="w-3.5 h-3.5 rounded-full bg-slate-200 border border-ink/40 inline-block"></span>'
+        )
+        .join('');
+
+      const timerEl = document.getElementById('hud-timer');
+      timerEl.textContent = `${Math.max(0, game.timeLeft).toFixed(1)}s`;
+      timerEl.className =
+        game.timeLeft <= 10
+          ? 'title-font text-base sm:text-lg text-rose-600 w-12 text-right animate-pulse'
+          : 'title-font text-base sm:text-lg text-ink w-12 text-right';
+
+      const hintBtn = document.getElementById('btn-hint');
+      document.getElementById('hud-hint-label').textContent = `힌트 (${game.hintsLeft}/2)`;
+      hintBtn.disabled = game.hintsLeft <= 0 || foundCount >= meta.count;
+    }
+
+    function redrawBothCanvases() {
+      renderScene(origCtx, game.stage, false);
+      renderScene(diffCtx, game.stage, true);
+    }
+
+    function handleBoardTap(e, targetCanvas) {
+      if (!game.active) return;
+      unlockAudio();
+
+      const rect = targetCanvas.getBoundingClientRect();
+      const lx = ((e.clientX - rect.left) / rect.width) * LOGICAL_W;
+      const ly = ((e.clientY - rect.top) / rect.height) * LOGICAL_H;
+
+      let matched = null;
+      let minDist = Infinity;
+      game.diffs.forEach((d) => {
+        if (d.found) return;
+        const dist = Math.hypot(lx - d.x, ly - d.y);
+        if (dist <= d.r + 10 && dist < minDist) {
+          minDist = dist;
+          matched = d;
+        }
+      });
+
+      if (matched) {
+        matched.found = true;
+        game.hintPulse = null;
+        const foundCount = game.diffs.filter((d) => d.found).length;
+        sfx('found', foundCount);
+        showToast(`✨ 발견! [${matched.label}] (${foundCount}/${game.diffs.length})`);
+        updateGameHUD();
+        redrawBothCanvases();
+
+        if (foundCount >= game.diffs.length) {
+          onStageCleared();
+        }
+      } else {
+        game.timeLeft = Math.max(0, game.timeLeft - 5);
+        game.mistakesTotal += 1;
+        game.mistakesStage += 1;
+        game.wrongMarks.push({ x: lx, y: ly, timer: 0.7 });
+        sfx('wrong');
+
+        const wrap = document.getElementById('dual-board-wrap');
+        wrap.classList.remove('animate-shake');
+        void wrap.offsetWidth;
+        wrap.classList.add('animate-shake');
+
+        updateGameHUD();
+        redrawBothCanvases();
+
+        if (game.timeLeft <= 0) {
+          onStageTimeOut();
+        }
+      }
+    }
+
+    function useHint() {
+      if (!game.active || game.hintsLeft <= 0) return;
+      const unfound = game.diffs.filter((d) => !d.found);
+      if (unfound.length === 0) return;
+
+      const pick = unfound[Math.floor(Math.random() * unfound.length)];
+      game.hintsLeft -= 1;
+      game.hintsUsedTotal += 1;
+      game.hintPulse = {
+        x: pick.x + (Math.random() - 0.5) * 16,
+        y: pick.y + (Math.random() - 0.5) * 16,
+        timer: 2.2,
+      };
+      sfx('hint');
+      showToast(`💡 힌트 레이더 작동! (${pick.label} 근처)`);
+      updateGameHUD();
+      redrawBothCanvases();
+    }
+
+    function tickLoop(now) {
+      const dt = Math.min(0.1, (now - game.lastTick) / 1000);
+      game.lastTick = now;
+
+      if (game.active) {
+        game.timeLeft -= dt;
+        game.ambientTime += dt;
+
+        if (game.hintPulse && game.hintPulse.timer > 0) {
+          game.hintPulse.timer = Math.max(0, game.hintPulse.timer - dt);
+        }
+
+        for (let i = game.wrongMarks.length - 1; i >= 0; i -= 1) {
+          game.wrongMarks[i].timer -= dt;
+          if (game.wrongMarks[i].timer <= 0) {
+            game.wrongMarks.splice(i, 1);
+          }
+        }
+
+        updateGameHUD();
+        redrawBothCanvases();
+
+        if (game.timeLeft <= 0) {
+          game.timeLeft = 0;
+          updateGameHUD();
+          onStageTimeOut();
+        }
+      }
+
+      requestAnimationFrame(tickLoop);
+    }
+
+    // =========================================================
+    // 8. 스테이지 클리어 / 타임오버 / 최종 우승 결과 처리
+    // =========================================================
+    function onStageCleared() {
+      game.active = false;
+      sfx('clear');
+
+      const s = game.stage;
+      const remain = Math.max(0, game.timeLeft);
+      saveData.cleared[s] = true;
+      saveData.bestRemaining[s] = Math.max(saveData.bestRemaining[s], remain);
+      game.accumulatedTime += remain;
+      persistSave();
+      updateHomeUI();
+
+      if (game.isRoad && s === 4) {
+        openChampionModal();
+        return;
+      }
+
+      const meta = STAGE_META[s];
+      document.getElementById('ms-badge').textContent = `🏆 STAGE ${s} CLEAR!`;
+      document.getElementById('ms-icon').textContent = meta.icon;
+      document.getElementById('ms-title').textContent = `${meta.name} 돌파!`;
+      document.getElementById('ms-desc').textContent =
+        s < 4
+          ? `매의 눈으로 ${meta.count}개의 숨은 디테일을 모두 간파했어요! 다음 결승 무대로 진출합니다!`
+          : `소환사의 컵의 미세한 차이까지 모두 찾아내며 월즈 결승을 제패했어요!`;
+
+      document.getElementById('ms-stats').innerHTML = `
+        <span class="px-3 py-1 rounded-full border-2 border-ink bg-emerald-100">⏱️ 남은 시간 ${remain.toFixed(1)}초</span>
+        <span class="px-3 py-1 rounded-full border-2 border-ink bg-rose-100">❌ 실수 ${game.mistakesStage}회</span>
+      `;
+
+      const btnBox = document.getElementById('ms-buttons');
+      if (game.isRoad) {
+        btnBox.innerHTML = `
+          <button type="button" onclick="beginStage(${s + 1})" class="hard-btn w-full py-2.5 px-4 rounded-2xl border-2 border-ink bg-gradient-to-r from-emerald-300 to-amber-200 shadow-hardSm text-sm font-extrabold text-ink">
+            🔥 Stage ${s + 1} (${STAGE_META[s + 1].short}) 도전!
+          </button>
+        `;
+      } else {
+        btnBox.innerHTML = `
+          <button type="button" onclick="beginStage(${s})" class="hard-btn flex-1 py-2.5 px-3 rounded-2xl border-2 border-ink bg-emerald-200 shadow-hardSm text-xs font-extrabold text-ink">
+            🔄 다른 문제로 재도전
+          </button>
+          <button type="button" onclick="goHome()" class="hard-btn flex-1 py-2.5 px-3 rounded-2xl border-2 border-ink bg-white shadow-hardSm text-xs font-extrabold text-ink">
+            🏠 홈으로
+          </button>
+        `;
+      }
+
+      document.getElementById('modal-stage').classList.remove('hidden');
+    }
+
+    function onStageTimeOut() {
+      game.active = false;
+      game.revealAll = true;
+      redrawBothCanvases();
+
+      const foundCount = game.diffs.filter((d) => d.found).length;
+      document.getElementById('ms-badge').textContent = '⏰ TIME OVER!';
+      document.getElementById('ms-icon').textContent = '🐈‍⬛';
+      document.getElementById('ms-title').textContent = '시간이 초과되었어요!';
+      document.getElementById('ms-desc').textContent =
+        `총 ${game.diffs.length}개 중 ${foundCount}개를 찾았어요! 화면의 빨간 원으로 표시된 정답 위치를 확인하고 다시 도전해 보세요.`;
+
+      document.getElementById('ms-stats').innerHTML = `
+        <span class="px-3 py-1 rounded-full border-2 border-ink bg-amber-100">🔍 발견 ${foundCount}/${game.diffs.length}개</span>
+        <span class="px-3 py-1 rounded-full border-2 border-ink bg-rose-100">❌ 실수 ${game.mistakesStage}회</span>
+      `;
+
+      const retryCall = game.isRoad ? 'startRoadMode()' : `beginStage(${game.stage})`;
+      document.getElementById('ms-buttons').innerHTML = `
+        <button type="button" onclick="${retryCall}" class="hard-btn flex-1 py-2.5 px-3 rounded-2xl border-2 border-ink bg-amber-300 shadow-hardSm text-xs font-extrabold text-ink">
+          🔄 다시 도전하기
+        </button>
+        <button type="button" onclick="goHome()" class="hard-btn flex-1 py-2.5 px-3 rounded-2xl border-2 border-ink bg-white shadow-hardSm text-xs font-extrabold text-ink">
+          🏠 홈으로
+        </button>
+      `;
+
+      document.getElementById('modal-stage').classList.remove('hidden');
+    }
+
+    function getChampionRank() {
+      if (game.mistakesTotal === 0 && game.accumulatedTime >= 75) return 'S+ · 절대 시야 챌린저 👑';
+      if (game.mistakesTotal <= 2 && game.accumulatedTime >= 45) return 'S · 미드 차이 그랜드마스터 💎';
+      if (game.mistakesTotal <= 5) return 'A · 매의 눈 마스터 🦅';
+      return 'B · 꺾이지 않는 도전자 🐈‍⬛';
+    }
+
+    function openChampionModal() {
+      document.getElementById('champ-rank').textContent = getChampionRank();
+      document.getElementById('champ-time').textContent = `${game.accumulatedTime.toFixed(1)}초`;
+      document.getElementById('champ-miss').textContent = `${game.mistakesTotal}회`;
+      document.getElementById('champ-hints').textContent = `${game.hintsUsedTotal}/2회`;
+      document.getElementById('modal-champion').classList.remove('hidden');
+    }
+
+    function copyShareResult() {
+      const rank = getChampionRank();
+      const text = `🔍 [쇼메이커 월즈 우승 로드 · HARD 틀린그림찾기] 클리어! 🐈‍⬛🏆\n등급: ${rank}\n누적 잔여시간: ${game.accumulatedTime.toFixed(1)}초 | 실수: ${game.mistakesTotal}회 | 힌트: ${game.hintsUsedTotal}/2회 ✨`;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 월즈 우승 기록이 클립보드에 복사되었어요!');
+      } catch {
+        showToast('복사에 실패했어요.');
+      }
+    }
+
+    // =========================================================
+    // 9. 이벤트 바인딩 & 초기화
+    // =========================================================
+    origCanvas.addEventListener('pointerdown', (e) => handleBoardTap(e, origCanvas));
+    diffCanvas.addEventListener('pointerdown', (e) => handleBoardTap(e, diffCanvas));
+
+    window.addEventListener('resize', () => {
+      if (game.active) {
+        setupHighDPICanvas(origCanvas, origCtx);
+        setupHighDPICanvas(diffCanvas, diffCtx);
+        redrawBothCanvases();
+      }
+    });
+
+    window.onload = function () {
+      loadSave();
+      updateHomeUI();
+      drawHomeMascotPreview();
+      game.lastTick = performance.now();
+      requestAnimationFrame(tickLoop);
+    };
+  </script>
+</body>
+</html>
